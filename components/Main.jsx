@@ -8,8 +8,8 @@ export default function Main() {
   });
 
   function handleChange(event) {
-    const { value } = event.currentTarget;
-    setMeme((prevMeme) => ({ ...prevMeme, topText: value }));
+    const { value, name } = event.currentTarget;
+    setMeme((prevMeme) => ({ ...prevMeme, [name]: value }));
   }
 
   return (
@@ -27,7 +27,12 @@ export default function Main() {
 
         <label>
           Bottom Text
-          <input type="text" placeholder="Walk into Mordor" name="bottomText" />
+          <input
+            type="text"
+            placeholder="Walk into Mordor"
+            name="bottomText"
+            onChange={handleChange}
+          />
         </label>
         <button>Get a new meme image 🖼</button>
       </div>
